@@ -1,6 +1,6 @@
 # Study Brain 🧠
 
-An AI-powered quiz generation and course management application built with Next.js and Google Vertex AI.
+An AI-powered quiz generation and course management application built with Next.js and Google Vertex AI. (Built on antigravity, outside of my technical scope)
 
 ## Features
 

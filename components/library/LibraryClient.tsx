@@ -213,7 +213,7 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
                             course.topicId === topic.id ? "text-sky-600 bg-sky-50" : "text-gray-700"
                         )}
                     >
-                        <FolderClosed className="w-4 h-4 text-amber-500" />
+                        <FolderClosed className="w-4 h-4 text-gray-500" />
                         {topic.name}
                     </button>
                 ))}
@@ -261,7 +261,7 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
                 <span className={cn(
                     "text-xs px-1.5 py-0.5 rounded font-medium",
                     quiz.difficulty === 'Introductory' && "bg-green-100 text-green-700",
-                    quiz.difficulty === 'Knowledge Check' && "bg-yellow-100 text-yellow-700",
+                    quiz.difficulty === 'Knowledge Check' && "bg-gray-100 text-gray-700",
                     quiz.difficulty === 'Test' && "bg-red-100 text-red-700"
                 )}>
                     {quiz.difficulty}
@@ -384,19 +384,19 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
         return (
             <div key={topic.id} className="border border-gray-200 rounded-xl bg-white">
                 {/* Folder Header */}
-                <div className="group flex items-center gap-2 p-4 bg-amber-50 border-b border-amber-100">
+                <div className="group flex items-center gap-2 p-4 bg-gray-50 border-b border-gray-200">
                     <button onClick={() => toggleTopic(topic.id)} className="flex-shrink-0">
                         {isExpanded ? (
-                            <ChevronDown className="w-5 h-5 text-amber-600" />
+                            <ChevronDown className="w-5 h-5 text-gray-600" />
                         ) : (
-                            <ChevronRight className="w-5 h-5 text-amber-600" />
+                            <ChevronRight className="w-5 h-5 text-gray-600" />
                         )}
                     </button>
 
                     {isExpanded ? (
-                        <FolderOpen className="w-5 h-5 text-amber-600 flex-shrink-0" />
+                        <FolderOpen className="w-5 h-5 text-gray-600 flex-shrink-0" />
                     ) : (
-                        <FolderClosed className="w-5 h-5 text-amber-600 flex-shrink-0" />
+                        <FolderClosed className="w-5 h-5 text-gray-600 flex-shrink-0" />
                     )}
 
                     {isEditing ? (
@@ -470,7 +470,7 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
                 <div className="flex items-center gap-2">
                     <button
                         onClick={createTopic}
-                        className="flex items-center gap-2 px-4 py-2 bg-amber-100 text-amber-700 rounded-xl hover:bg-amber-200 transition-colors font-medium"
+                        className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-colors font-medium"
                     >
                         <Plus className="w-4 h-4" />
                         New Folder

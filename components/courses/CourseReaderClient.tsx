@@ -72,7 +72,7 @@ export function CourseReaderClient({ course: initialCourse }: CourseReaderClient
         <div className="max-w-4xl mx-auto space-y-8 pb-32">
             <div className="flex items-center justify-between sticky top-0 bg-white py-4 z-40 border-b border-gray-200 mb-8">
                 <div className="flex items-center gap-4">
-                    <Link href="/courses" className="p-2 hover:bg-gray-100 rounded-xl transition">
+                    <Link href="/" className="p-2 hover:bg-gray-100 rounded-xl transition">
                         <ArrowLeft className="w-5 h-5 text-gray-700" />
                     </Link>
                     <h1 className="text-xl font-bold text-gray-900 truncate max-w-md">{course.title}</h1>

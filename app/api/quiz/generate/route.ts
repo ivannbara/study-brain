@@ -12,7 +12,7 @@ const vertex = createVertex({
     project: 'project-180869b1-3e08-4705-ab1',
     location: 'us-central1',
     googleAuthOptions: {
-        keyFile: path.join(process.cwd(), 'service-account.json'),
+        keyFile: process.env.GOOGLE_SERVICE_ACCOUNT_PATH,
     },
 });
 

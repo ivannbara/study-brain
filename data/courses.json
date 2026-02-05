@@ -2736,5 +2736,349 @@
         ]
       }
     ]
+  },
+  {
+    "id": "7e44ad28-b5ad-481f-bd9f-2e47537617bd",
+    "title": "Random Forest: Intermediate Econometrics & Data Analysis",
+    "sourceFilename": "Chapter 6. Random Forest.pptx",
+    "createdAt": "2026-02-05T09:23:46.356Z",
+    "status": "ready",
+    "chapters": [
+      {
+        "id": "e229c158-b64d-44a6-8051-7685600b686d",
+        "title": "Part I: About Random Forest",
+        "blocks": [
+          {
+            "id": "89b53805-021b-42ea-a42d-209099e28f34",
+            "type": "text",
+            "content": "Like **decision trees (DT)**, **random forest (RF)** is a **non-parametric supervised machine learning algorithm**. However, unlike decision trees, random forest constructs a large number of trees and aggregates their results.",
+            "keywords": [
+              "decision trees",
+              "DT",
+              "random forest",
+              "RF",
+              "non-parametric",
+              "supervised machine learning algorithm"
+            ]
+          },
+          {
+            "id": "270b2289-497d-419b-a010-9ee4f27f8d68",
+            "type": "text",
+            "content": "**Random forest** can be used for both **regression** and **classification tasks**, but in this course, we will focus exclusively on **classification problems**. In addition, random forest improves the model’s accuracy by preventing **overfitting**, which is a major flaw of decision trees.",
+            "keywords": [
+              "random forest",
+              "regression",
+              "classification tasks",
+              "classification problems",
+              "overfitting"
+            ]
+          },
+          {
+            "id": "a90ee9a2-97b7-4c07-b358-00561bb22f87",
+            "type": "text",
+            "content": "In **banking**, **random forest** is useful for predicting **systemic banking crises**, detecting **fraud**, and assessing **loan applicants’ creditworthiness**. These applications help improve **risk management** and **decision-making**.",
+            "keywords": [
+              "banking",
+              "random forest",
+              "systemic banking crises",
+              "fraud detection",
+              "creditworthiness",
+              "risk management",
+              "decision-making"
+            ]
+          },
+          {
+            "id": "2d1f7d5c-974a-4a25-b463-e380f24e9334",
+            "type": "text",
+            "content": "**Random forest** is popular in the **health industry** and **medical research**. It is particularly effective in **disease diagnosis** based on a patient’s medical history.",
+            "keywords": [
+              "random forest",
+              "health industry",
+              "medical research",
+              "disease diagnosis"
+            ]
+          },
+          {
+            "id": "f55c5c0d-b8d9-489e-b78f-68249822a106",
+            "type": "text",
+            "content": "In **email filtering**, **random forest** is highly regarded for its effectiveness. Research has demonstrated its superior performance compared to older techniques, such as **blacklists** and **whitelists**.",
+            "keywords": [
+              "email filtering",
+              "random forest",
+              "blacklists",
+              "whitelists"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e6f9872e-3c22-4a0b-9993-94c3d395781a",
+        "title": "Part II: Random Forest Algorithm",
+        "blocks": [
+          {
+            "id": "18a80371-d41c-4b67-9d7a-d096d22fc3ee",
+            "type": "text",
+            "content": "**Random forest** is an **ensemble learning algorithm**, which involves generating and combining multiple models to address a specific **machine learning problem**. It combines several **decision trees** into a single model to tackle **classification problems**. Essentially, random forest builds multiple decision trees and uses their **majority vote** for classification, or the **average of their predictions** for regression.",
+            "keywords": [
+              "random forest",
+              "ensemble learning algorithm",
+              "machine learning problem",
+              "decision trees",
+              "classification problems",
+              "majority vote",
+              "average predictions",
+              "regression"
+            ]
+          },
+          {
+            "id": "0676451e-61c0-43b9-873b-e26090e8c757",
+            "type": "text",
+            "content": "The **random forest methodology** involves the following steps:  *   **Sampling**: Multiple samples are drawn from the same dataset.  *   **Building DT**: A decision tree is constructed for each sample.  *   **Generating outputs**: Each decision tree produces an output, such as a class.  *   **Majority voting**: For classification problems, the final classification is determined by majority voting among the decision trees.",
+            "keywords": [
+              "random forest methodology",
+              "sampling",
+              "decision tree construction",
+              "output generation",
+              "majority voting",
+              "classification"
+            ]
+          },
+          {
+            "id": "e0b1f2e4-9844-469b-8919-646e7f12e2f6",
+            "type": "text",
+            "content": "**Random forest** involves constructing a large number of **decision trees** from the same dataset. To manage the dataset and generate multiple decision trees, we use a statistical technique called “**bagging**”, or “**bootstrap aggregation**”.",
+            "keywords": [
+              "random forest",
+              "decision trees",
+              "bagging",
+              "bootstrap aggregation"
+            ]
+          },
+          {
+            "id": "31d68378-433a-4a6c-941f-82a170845a7c",
+            "type": "text",
+            "content": "**Bagging** is a **sampling method** where observations (i.e., rows) are randomly selected from the original training dataset **with replacement**. This process, known as “**row sampling with replacement**”, generates samples called “**bootstrap samples**”. Sampling with replacement is essential because it prevents duplicating the original training set, ensuring that the bootstrap samples are not identical.",
+            "keywords": [
+              "bagging",
+              "sampling method",
+              "observations",
+              "rows",
+              "with replacement",
+              "row sampling with replacement",
+              "bootstrap samples"
+            ]
+          },
+          {
+            "id": "08b53d46-4927-4a00-928d-19e07504a5cf",
+            "type": "text",
+            "content": "The size of each **bootstrap sample** should be equal to the size of the **original training set**. For example, if the training set contains 100 observations, we will randomly select 100 observations from this set, with replacement, to create each bootstrap sample.",
+            "keywords": [
+              "bootstrap sample size",
+              "original training set",
+              "observations",
+              "rows"
+            ]
+          },
+          {
+            "id": "4268e376-7977-4581-9b6d-a70d970e4e08",
+            "type": "text",
+            "content": "The number of **bootstrap samples** is typically set to 100, which is the default value in **Scikit-learn**.",
+            "keywords": [
+              "bootstrap samples",
+              "Scikit-learn",
+              "default value"
+            ]
+          },
+          {
+            "id": "18f97200-a29d-4340-9a2c-90b9b3297a7a",
+            "type": "text",
+            "content": "A dataset consists of **n rows** (observations) and **k columns** (features). To generate diverse **decision trees**, we use different subsets of features for each bootstrap sample, allowing the construction of varied decision trees.",
+            "keywords": [
+              "dataset components",
+              "rows",
+              "observations",
+              "columns",
+              "features",
+              "diverse decision trees"
+            ]
+          },
+          {
+            "id": "6d953187-512c-47fc-8f68-7561f95325e9",
+            "type": "text",
+            "content": "This is achieved by randomly sampling the **features** of the original dataset **with replacement**, a process known as “**column sampling with replacement**”. The optimal number of features to use for each bootstrap sample is typically the **square root of the total number of features** in the original dataset.",
+            "keywords": [
+              "column sampling with replacement",
+              "features",
+              "with replacement",
+              "optimal number of features",
+              "square root"
+            ]
+          },
+          {
+            "id": "d13543d4-b778-43d0-a92e-13c593259926",
+            "type": "text",
+            "content": "Randomly selecting features is crucial because it ensures that **decision trees** built from **bootstrap samples** do not become identical, thereby preventing them from having the same nodes and producing the same classifications.",
+            "keywords": [
+              "random feature selection",
+              "decision trees",
+              "bootstrap samples",
+              "node diversity",
+              "classification diversity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "7648347f-94d3-431f-b52f-18e3852080a9",
+        "title": "Part III: Before Choosing Random Forest",
+        "blocks": [
+          {
+            "id": "bfd60b52-16e7-4952-ab79-c563e414f4df",
+            "type": "text",
+            "content": "The advantages of **Random Forest** include:  *   **High accuracy**  *   Prevents **overfitting**  *   Can be used for both **classification** and **regression**  *   **Stable algorithm** as the final classification is based on majority voting or averaging (i.e., **low variance**)  *   Can handle **big datasets** with many features, and can work with **raw data** (with missing values, for example).",
+            "keywords": [
+              "Random Forest advantages",
+              "high accuracy",
+              "overfitting prevention",
+              "classification",
+              "regression",
+              "stable algorithm",
+              "low variance",
+              "big datasets",
+              "raw data",
+              "missing values"
+            ]
+          },
+          {
+            "id": "936ce448-7098-46c5-84cf-d8434a36b359",
+            "type": "text",
+            "content": "The disadvantages of **Random Forest** include:  *   **Black box algorithm** (i.e., the algorithm is complex and can be difficult to interpret)  *   Not easy to interpret  *   **Parameter selection** (i.e., size of bootstrap samples, number of trees, number of features, etc.)  *   **Expensive algorithm** (i.e., for very large datasets, random forest can be computationally expensive and require substantial memory).",
+            "keywords": [
+              "Random Forest disadvantages",
+              "black box algorithm",
+              "interpretability",
+              "parameter selection",
+              "computationally expensive",
+              "memory requirements"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "402095f9-6031-4191-8d2b-f8f638ce8a49",
+        "title": "Part IV: In-Class Practice",
+        "blocks": [
+          {
+            "id": "f5c94294-f08d-4b8c-851f-570a27ac1282",
+            "type": "text",
+            "content": "This section covers the practical application of **Random Forest** through an in-class exercise, following a standard machine learning workflow.",
+            "keywords": [
+              "in-class practice",
+              "Random Forest",
+              "machine learning workflow"
+            ]
+          },
+          {
+            "id": "42301980-b2b5-4a6c-9407-f6551b22e118",
+            "type": "text",
+            "content": "The first step in any machine learning project is to **import necessary libraries** (e.g., pandas, numpy, scikit-learn) that provide the tools for data manipulation, modeling, and evaluation.",
+            "keywords": [
+              "import libraries",
+              "pandas",
+              "numpy",
+              "scikit-learn"
+            ]
+          },
+          {
+            "id": "221b2b8d-2917-47b1-b96c-b364746f112e",
+            "type": "text",
+            "content": "This stage involves **importing the dataset** into the working environment, often from a CSV file or other data source.",
+            "keywords": [
+              "data import",
+              "dataset",
+              "CSV file"
+            ]
+          },
+          {
+            "id": "f0312011-82d1-4475-b6d3-2e0f4948a21f",
+            "type": "text",
+            "content": "**Data preparation** is a critical step that involves cleaning and structuring the raw data. This can include handling missing values, removing outliers, and correcting inconsistencies.",
+            "keywords": [
+              "data preparation",
+              "data cleaning",
+              "missing values",
+              "outliers",
+              "data structuring"
+            ]
+          },
+          {
+            "id": "b3e34b1c-99c9-4670-afb5-22d103b4133a",
+            "type": "text",
+            "content": "**Data transformation** involves modifying the data to make it more suitable for model training. This may include feature scaling, encoding categorical variables, or creating new features.",
+            "keywords": [
+              "data transformation",
+              "feature scaling",
+              "categorical variables",
+              "feature engineering"
+            ]
+          },
+          {
+            "id": "e422c5e5-f5f8-4b72-8800-47b719460010",
+            "type": "text",
+            "content": "**Data splitting** divides the dataset into **training** and **testing** sets. The training set is used to train the model, while the testing set is used to evaluate its performance on unseen data.",
+            "keywords": [
+              "data splitting",
+              "training set",
+              "testing set"
+            ]
+          },
+          {
+            "id": "e5c1d680-e374-4b4e-9844-325b349b177d",
+            "type": "text",
+            "content": "**Model building** involves selecting and configuring the **Random Forest algorithm** and training it on the prepared training data.",
+            "keywords": [
+              "model building",
+              "Random Forest algorithm",
+              "model training"
+            ]
+          },
+          {
+            "id": "4b61405b-b9f1-419b-a320-b084931a7f0e",
+            "type": "text",
+            "content": "After training, the model's effectiveness is assessed using **performance metrics** relevant to the problem (e.g., accuracy, precision, recall for classification).",
+            "keywords": [
+              "performance measure",
+              "performance metrics",
+              "accuracy",
+              "precision",
+              "recall"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1d1f05a1-7c5a-4e2b-b9a3-5c26b668f4d9",
+        "title": "Part V: At-Home Practice",
+        "blocks": [
+          {
+            "id": "78b543c7-1a4c-4a3d-b2b7-1c6e11f18e9d",
+            "type": "text",
+            "content": "For your **at-home practice**, please complete the following tasks using the “**body_performance.csv**” dataset:  *   **Import libraries** as needed.  *   **Import the dataset**.  *   **Prepare the data**.  *   **Transform the data** if necessary.  *   **Split the data**.  *   **Build the RF model**.  *   **Evaluate the model performance**.",
+            "keywords": [
+              "at-home practice",
+              "homework",
+              "body_performance.csv",
+              "import libraries",
+              "data import",
+              "data preparation",
+              "data transformation",
+              "data splitting",
+              "RF model building",
+              "model evaluation"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

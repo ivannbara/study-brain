@@ -2,13 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Settings, Layers, Library } from 'lucide-react';
+import { Layers, Library } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-    { label: 'Dashboard', href: '/', icon: LayoutDashboard },
-    { label: 'Library', href: '/library', icon: Library },
-    { label: 'Settings', href: '/settings', icon: Settings },
+    { label: 'Library', href: '/', icon: Library },
 ];
 
 export function Sidebar() {

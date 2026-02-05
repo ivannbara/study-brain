@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
     FolderOpen, FolderClosed, Book, BrainCircuit, ChevronRight, ChevronDown,
-    Pencil, Check, X, Trash2, FolderInput, Plus, Search, Loader2, AlertTriangle
+    Pencil, Check, X, Trash2, FolderInput, Plus, Search, Loader2, AlertTriangle, Upload
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Topic, Course, Quiz } from '@/types';
+import { ImportModal } from './ImportModal';
 
 interface LibraryClientProps {
     topics: Topic[];
@@ -24,6 +25,7 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
     const [editValue, setEditValue] = useState('');
     const [showMoveMenu, setShowMoveMenu] = useState<string | null>(null);
     const [moveSearchQuery, setMoveSearchQuery] = useState('');
+    const [showImportModal, setShowImportModal] = useState(false);
     const moveMenuRef = useRef<HTMLDivElement>(null);
 
     // Close move menu when clicking outside
@@ -171,7 +173,8 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
     const renderMoveMenu = (course: Course) => (
         <div
             ref={moveMenuRef}
-            className="absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded-xl shadow-xl z-50 min-w-[220px] overflow-hidden"
+            className="absolute right-0 top-8 bg-white border border-gray-200 rounded-xl shadow-2xl z-[100] w-[220px] overflow-hidden"
+            style={{ boxShadow: '0 10px 40px rgba(0,0,0,0.15)' }}
         >
             {/* Search Input */}
             <div className="p-2 border-b border-gray-100">
@@ -184,6 +187,7 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
                         onChange={(e) => setMoveSearchQuery(e.target.value)}
                         className="flex-1 bg-transparent text-sm outline-none placeholder:text-gray-400"
                         autoFocus
+                        onClick={(e) => e.stopPropagation()}
                     />
                 </div>
             </div>
@@ -378,7 +382,7 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
         const topicCourses = coursesByTopic[topic.id] || [];
 
         return (
-            <div key={topic.id} className="border border-gray-200 rounded-xl bg-white overflow-hidden">
+            <div key={topic.id} className="border border-gray-200 rounded-xl bg-white">
                 {/* Folder Header */}
                 <div className="group flex items-center gap-2 p-4 bg-amber-50 border-b border-amber-100">
                     <button onClick={() => toggleTopic(topic.id)} className="flex-shrink-0">
@@ -463,13 +467,22 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
                     <h1 className="text-3xl font-bold text-gray-900">Library</h1>
                     <p className="text-gray-600">Organize your courses and quizzes into folders.</p>
                 </div>
-                <button
-                    onClick={createTopic}
-                    className="flex items-center gap-2 px-4 py-2 bg-amber-100 text-amber-700 rounded-xl hover:bg-amber-200 transition-colors font-medium"
-                >
-                    <Plus className="w-4 h-4" />
-                    New Folder
-                </button>
+                <div className="flex items-center gap-2">
+                    <button
+                        onClick={createTopic}
+                        className="flex items-center gap-2 px-4 py-2 bg-amber-100 text-amber-700 rounded-xl hover:bg-amber-200 transition-colors font-medium"
+                    >
+                        <Plus className="w-4 h-4" />
+                        New Folder
+                    </button>
+                    <button
+                        onClick={() => setShowImportModal(true)}
+                        className="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition-colors font-medium"
+                    >
+                        <Upload className="w-4 h-4" />
+                        Import
+                    </button>
+                </div>
             </header>
 
             {/* Folders */}
@@ -494,9 +507,20 @@ export function LibraryClient({ topics, courses, quizzes }: LibraryClientProps) 
                 <div className="text-center py-16 border-2 border-dashed border-gray-200 rounded-2xl">
                     <FolderOpen className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                     <p className="text-gray-500 mb-2">Your library is empty</p>
-                    <p className="text-gray-400 text-sm">Upload files from the Dashboard to get started</p>
+                    <button
+                        onClick={() => setShowImportModal(true)}
+                        className="text-sky-600 hover:text-sky-700 font-medium"
+                    >
+                        Import files to get started
+                    </button>
                 </div>
             )}
+
+            <ImportModal
+                isOpen={showImportModal}
+                onClose={() => setShowImportModal(false)}
+                topics={topics}
+            />
         </div>
     );
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "a757ec69-ba9b-4a77-89dc-1ef5e81c474b",
+    "name": "Upload 04/02/2026",
+    "createdAt": "2026-02-04T13:53:24.845Z",
+    "courseIds": []
+  },
+  {
+    "id": "6b4359cb-42b1-4041-944f-a895c157a8a9",
+    "name": "test",
+    "createdAt": "2026-02-04T15:15:32.228Z",
+    "courseIds": []
+  },
+  {
+    "id": "5b73a5c0-d448-405d-8d88-8430b469020d",
+    "name": "Upload 04/02/2026",
+    "createdAt": "2026-02-04T16:10:04.614Z",
+    "courseIds": []
+  }
+]

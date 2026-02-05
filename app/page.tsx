@@ -1,65 +1,122 @@
-import Image from "next/image";
+import { FileUploader } from '@/components/files/FileUploader';
+import { ArrowRight, Book, GraduationCap, Trophy } from 'lucide-react';
+import Link from 'next/link';
+import { db } from '@/lib/db';
 
-export default function Home() {
+export const dynamic = 'force-dynamic';
+
+export default async function Dashboard() {
+  const courses = await db.courses.getAll();
+  const quizzes = await db.quizzes.getAll();
+
+  // Calculate stats
+  const totalQuizzes = quizzes.length;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-10">
+      <header className="mb-8">
+        <h2 className="text-3xl font-bold text-gray-900">
+          Welcome back, Scholar.
+        </h2>
+        <p className="text-gray-500 mt-2">
+          Ready to turn raw knowledge into mastery?
+        </p>
+      </header>
+
+      {/* Hero Section / Upload */}
+      <section className="bg-white border border-gray-200 rounded-2xl p-8 md:p-12">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-sm font-medium mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+              </span>
+              AI Course Agent Ready
+            </div>
+
+            <h3 className="text-4xl font-bold mb-4 text-gray-900">
+              Transform documents into <br />
+              <span className="text-sky-600">Mastery.</span>
+            </h3>
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+              Upload any PDF or PPTX. Our AI will restructure it into a perfect linear course and challenge you with rigorous, university-level QCMs.
+            </p>
+          </div>
+
+          <FileUploader />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Recent Activity */}
+      <section className="grid md:grid-cols-3 gap-6">
+        <div className="col-span-2">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-xl font-bold text-gray-900">Recent Courses</h3>
+            <Link href="/library" className="text-sm font-medium text-sky-600 hover:text-sky-700 flex items-center gap-1">
+              View all <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4">
+            {courses.length === 0 ? (
+              <div className="p-8 rounded-2xl bg-white border border-gray-200 text-center">
+                <p className="text-gray-500">No courses yet. Upload a document to get started!</p>
+              </div>
+            ) : (
+              courses.slice(0, 3).map((course) => (
+                <Link key={course.id} href={`/courses/${course.id}`} className="block">
+                  <div className="group flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-200 hover:border-sky-300 transition-all hover:shadow-md cursor-pointer">
+                    <div className="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                      <Book className="w-6 h-6" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-semibold text-gray-900 group-hover:text-sky-600 transition-colors">
+                        {course.title}
+                      </h4>
+                      <p className="text-sm text-gray-500">
+                        {course.chapters.length} Chapters • {course.sourceFilename}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
         </div>
-      </main>
+
+        <div>
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-xl font-bold text-gray-900">Stats</h3>
+          </div>
+
+          <div className="space-y-4">
+            <div className="p-6 rounded-2xl bg-white border border-gray-200">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="p-2 bg-green-100 text-green-600 rounded-lg">
+                  <Trophy className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-medium text-gray-500">Total Courses</span>
+              </div>
+              <div className="text-3xl font-bold text-gray-900">
+                {courses.length}
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white border border-gray-200">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="p-2 bg-sky-100 text-sky-600 rounded-lg">
+                  <GraduationCap className="w-5 h-5" />
+                </div>
+                <span className="text-sm font-medium text-gray-500">Quizzes Generated</span>
+              </div>
+              <div className="text-3xl font-bold text-gray-900">
+                {totalQuizzes}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

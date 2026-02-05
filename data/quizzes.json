@@ -1,0 +1,424 @@
+[
+  {
+    "id": "6bd412a9-70d2-448d-bd06-cafa5899122d",
+    "courseId": "c1f92d6c-2249-4f62-91f7-32a08a61e3b4",
+    "topicId": "6b4359cb-42b1-4041-944f-a895c157a8a9",
+    "title": "Decision Trees: Advanced Concepts Knowledge Check",
+    "difficulty": "Knowledge Check",
+    "questions": [
+      {
+        "text": "According to the principles of Gini Impurity, which statement is a precise characterization of its value?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A Gini Impurity of 0.5 is the maximum possible impurity, signifying a node where all classes are equally represented.",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "A Gini Impurity of 0 means the node is perfectly pure, consisting of observations from a single class or all cases leading to one branch.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A Gini Impurity of 1 implies the node consists entirely of incorrectly classified observations, leading to maximum model error.",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "Any Gini Impurity value greater than 0 invariably signifies that further splitting is required to achieve optimal classification.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Option B is correct because a Gini Impurity of 0 indicates a perfect split and a pure node, which means either only one class is present or all cases belong to a single branch (dt-ch2-b7, dt-ch2-b6). Option A is incorrect because a Gini Impurity of 1 indicates maximum impurity, not 0.5, and 0.5 specifically suggests an equal distribution for binary classification (dt-ch2-b7). Option C is incorrect as a Gini Impurity of 1 indicates maximum impurity, but the 'incorrectly classified' concept applies to the index measuring overall probability, not specifically for Gini=1, and 'maximum model error' is an overstatement (dt-ch2-b5, dt-ch2-b7). Option D is incorrect because while Gini > 0 implies heterogeneity, further splitting is not 'invariably required' as other stopping criteria like maximum depth or minimum cases per leaf might halt growth (dt-ch2-b12).",
+        "sourceBlockIds": [
+          "dt-ch2-b7",
+          "dt-ch2-b6",
+          "dt-ch2-b5",
+          "dt-ch2-b12"
+        ],
+        "id": "d01fee48-6952-4cc0-aab2-9971105a75a2"
+      },
+      {
+        "text": "To primarily mitigate the risk of overfitting in a decision tree, what is the most critical factor to consider during its construction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ensuring every leaf node achieves 100% purity, regardless of the number of cases it contains.",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Solely relying on Gini Impurity to identify the best split at each internal node, without any further constraints.",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Implementing rigorous pre-pruning techniques by setting constraints such as maximum depth or minimum cases per leaf to limit tree growth.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Allowing the tree to grow until all leaf nodes contain a single instance, then performing post-pruning based on performance metrics.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Option C is correct because pre-pruning (setting constraints like maximum depth or minimum number of cases per leaf) and pruning in general are crucial methods to limit tree growth and prevent overfitting (dt-ch2-b12, dt-ch2-b13). Option A is incorrect; while 100% purity is a goal, having a 'sufficient number of cases' is also important, as a single case in a leaf node is insufficient for generalization and can lead to overfitting (dt-ch2-b10, dt-ch2-b11). Option B is incorrect because solely relying on Gini Impurity without other constraints can lead to an overgrown tree prone to overfitting (dt-ch2-b10, dt-ch2-b12). Option D is incorrect as allowing leaf nodes to contain a 'single instance' would result in an overfitted model, which performs poorly on unseen data, making generalization difficult (dt-ch2-b10).",
+        "sourceBlockIds": [
+          "dt-ch2-b10",
+          "dt-ch2-b11",
+          "dt-ch2-b12",
+          "dt-ch2-b13"
+        ],
+        "id": "f1de1766-edf4-4fcd-b5a7-7cba4780780f"
+      },
+      {
+        "text": "When determining the optimal root node for a decision tree, what is the primary procedural distinction between handling quantitative and qualitative features?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Quantitative features necessitate sorting values and calculating averages of consecutive pairs to identify potential split points, while qualitative features are directly used as discrete split options.",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Qualitative features are exclusively evaluated using Gini Impurity for each possible outcome, whereas quantitative features strictly rely on information gain for split selection.",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Handling quantitative features always involves transforming them into categorical bins before evaluation, unlike qualitative features which are used as-is.",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "Both quantitative and qualitative features are processed identically by creating binary splits that maximize node purity, without any initial differentiating steps.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Option A is correct. For quantitative features, the process involves sorting values, calculating averages of consecutive pairs to identify potential split points, and then using Gini Impurity. For qualitative features, each feature is used directly to build a decision tree, and Gini Impurity determines the best split (dt-ch2-b8, dt-ch2-b9). Option B is incorrect because Gini Impurity is used for evaluating splits for both quantitative and qualitative features, and the text does not mention 'information gain' as a primary metric for quantitative features in this context (dt-ch2-b8). Option C is incorrect; the method for quantitative features is averaging consecutive values, not 'always transforming into categorical bins' (dt-ch2-b8). Option D is incorrect because quantitative and qualitative features require different initial steps for identifying potential splits (dt-ch2-b8).",
+        "sourceBlockIds": [
+          "dt-ch2-b8",
+          "dt-ch2-b9"
+        ],
+        "id": "783ae506-7e3b-4cbd-a055-1760f2517302"
+      },
+      {
+        "text": "Which of the following is a fundamental limitation of decision trees, particularly concerning their robustness and application to unseen data?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their inherent instability, where minor variations in the training dataset can lead to significantly different tree structures and predictions.",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The mandatory requirement for extensive data preparation, including complex imputation strategies for missing values, before model training.",
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "text": "Their exclusive applicability to classification tasks, rendering them ineffective for regression problems without significant modifications.",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "The automatic tendency to generalize excessively, often resulting in underfitting when applied to novel datasets.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Option A is correct. A significant disadvantage of decision trees is their instability; small changes in the data can lead to entirely different tree structures and predictions (dt-ch3-b2). Option B is incorrect because decision trees require 'minimal data preparation' and can handle missing values well (dt-ch3-b1). Option C is incorrect as decision trees are applicable for both classification and regression tasks (dt-ch1-b1, dt-ch3-b1). Option D is incorrect; decision trees are prone to overfitting and poor generalization, not excessive generalization leading to underfitting (dt-ch3-b2, dt-ch2-b10).",
+        "sourceBlockIds": [
+          "dt-ch3-b2",
+          "dt-ch3-b1",
+          "dt-ch1-b1",
+          "dt-ch2-b10"
+        ],
+        "id": "53cbe480-e52a-47ee-8834-7373ff6ef9c6"
+      },
+      {
+        "text": "In the structure of a decision tree, how are the functions of its primary components precisely differentiated?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The Root Node is solely responsible for initiating the tree using a feature that perfectly classifies the data, while Internal Nodes perform all subsequent data transformations.",
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "text": "Internal Nodes represent tests on specific features that lead to further branching, whereas Leaf Nodes definitively conclude the decision process with a final outcome or classification.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Leaf Nodes are exclusively designed to evaluate continuous features, and Root Nodes always employ qualitative features for the initial split.",
+            "isCorrect": false
+          },
+          {
+            "id": "d",
+            "text": "The Root Node and Internal Nodes are functionally identical, both serving to represent the final classification decisions at different levels of the tree.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Option B is correct. Internal Nodes are positioned in the middle and represent tests on features, leading to further splits. Leaf Nodes are at the end, not followed by additional branches, and represent the final decision or outcome (dt-ch2-b2). Option A is incorrect; the Root Node initiates the tree using the feature that 'best splits the data,' not necessarily 'perfectly classifies' it, and internal nodes do not perform 'all subsequent data transformations' but rather feature tests (dt-ch2-b2). Option C is incorrect; Leaf Nodes conclude the decision process, not exclusively evaluate features. Root Nodes can use either quantitative or qualitative features for the initial split, not 'always employ qualitative features' (dt-ch2-b2, dt-ch2-b8). Option D is incorrect as Root, Internal, and Leaf Nodes have distinct functions (dt-ch2-b2).",
+        "sourceBlockIds": [
+          "dt-ch2-b2",
+          "dt-ch2-b8"
+        ],
+        "id": "37bf50fa-818a-4f51-956f-219cd680c52e"
+      }
+    ]
+  },
+  {
+    "id": "dd63fbd2-6637-482e-86a9-81540df204dd",
+    "courseId": "c1f92d6c-2249-4f62-91f7-32a08a61e3b4",
+    "topicId": "6b4359cb-42b1-4041-944f-a895c157a8a9",
+    "title": "Decision Trees: Introductory Concepts",
+    "difficulty": "Introductory",
+    "status": "ready",
+    "questions": [
+      {
+        "text": "What type of machine learning algorithm is a decision tree primarily classified as?",
+        "options": [
+          {
+            "id": "q1-opt1",
+            "text": "A parametric unsupervised learning algorithm.",
+            "isCorrect": false
+          },
+          {
+            "id": "q1-opt2",
+            "text": "A non-parametric supervised machine learning algorithm.",
+            "isCorrect": true
+          },
+          {
+            "id": "q1-opt3",
+            "text": "A semi-supervised deep learning algorithm.",
+            "isCorrect": false
+          },
+          {
+            "id": "q1-opt4",
+            "text": "A reinforcement learning algorithm with parametric features.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Decision trees are explicitly defined as 'non-parametric supervised machine learning algorithm[s]' that can be used for both classification and regression tasks. This categorizes them by their approach to data modeling (non-parametric) and their learning paradigm (supervised, requiring labeled data).",
+        "sourceBlockIds": [
+          "dt-ch1-b1"
+        ],
+        "id": "31fd4730-d7b9-4fbf-a91f-fe566ccbecd2"
+      },
+      {
+        "text": "When a decision tree is specifically applied to classification problems, what is its designated term?",
+        "options": [
+          {
+            "id": "q2-opt1",
+            "text": "A regression tree.",
+            "isCorrect": false
+          },
+          {
+            "id": "q2-opt2",
+            "text": "A classification tree.",
+            "isCorrect": true
+          },
+          {
+            "id": "q2-opt3",
+            "text": "A clustering tree.",
+            "isCorrect": false
+          },
+          {
+            "id": "q2-opt4",
+            "text": "A predictive tree.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "The text clearly distinguishes that when a decision tree is 'used for classification problems, it is referred to as a classification tree,' while for regression problems, it is called a regression tree. 'Clustering tree' and 'predictive tree' are not standard terms for these specific applications.",
+        "sourceBlockIds": [
+          "dt-ch1-b1"
+        ],
+        "id": "c8801d5f-0311-4af9-a521-acbf799e13ab"
+      },
+      {
+        "text": "Decision trees are capable of handling which types of input features?",
+        "options": [
+          {
+            "id": "q3-opt1",
+            "text": "Exclusively numeric features.",
+            "isCorrect": false
+          },
+          {
+            "id": "q3-opt2",
+            "text": "Exclusively categorical features.",
+            "isCorrect": false
+          },
+          {
+            "id": "q3-opt3",
+            "text": "Both numeric and categorical features.",
+            "isCorrect": true
+          },
+          {
+            "id": "q3-opt4",
+            "text": "Only text-based features requiring natural language processing.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Decision trees exhibit versatility in handling input data. The provided content states they are 'capable of handling both numeric and categorical features,' making them adaptable to various datasets without requiring specialized feature transformation for these data types.",
+        "sourceBlockIds": [
+          "dt-ch1-b2"
+        ],
+        "id": "f81721bd-6008-4cda-86e1-0675ea399b72"
+      },
+      {
+        "text": "In the structure of a decision tree, which component signifies the final decision or outcome?",
+        "options": [
+          {
+            "id": "q4-opt1",
+            "text": "The Root Node.",
+            "isCorrect": false
+          },
+          {
+            "id": "q4-opt2",
+            "text": "An Internal Node.",
+            "isCorrect": false
+          },
+          {
+            "id": "q4-opt3",
+            "text": "A Leaf Node.",
+            "isCorrect": true
+          },
+          {
+            "id": "q4-opt4",
+            "text": "A Splitting Node.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "The 'Key components' section defines 'Leaf Nodes' as those that 'Conclude the decision tree. They are not followed by additional branches and represent the final decision or outcome.' Root nodes initiate the tree, and internal nodes represent tests on features.",
+        "sourceBlockIds": [
+          "dt-ch2-b2"
+        ],
+        "id": "6c5cc9bd-f29b-4c39-a596-b82c89dee3c8"
+      },
+      {
+        "text": "What is the primary function of Gini Impurity in building an optimal decision tree?",
+        "options": [
+          {
+            "id": "q5-opt1",
+            "text": "To measure the overall complexity of the tree structure.",
+            "isCorrect": false
+          },
+          {
+            "id": "q5-opt2",
+            "text": "To determine the probability that a randomly selected observation will be incorrectly classified.",
+            "isCorrect": true
+          },
+          {
+            "id": "q5-opt3",
+            "text": "To quantify the computational efficiency of each split.",
+            "isCorrect": false
+          },
+          {
+            "id": "q5-opt4",
+            "text": "To establish the maximum depth a tree is allowed to grow.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Gini Impurity, also known as the Gini Index, is a crucial metric for evaluating the effectiveness of a split. It 'measures the probability that a randomly selected observation will be incorrectly classified,' indicating the degree of heterogeneity within a node. A lower Gini Impurity signifies a better, purer split.",
+        "sourceBlockIds": [
+          "dt-ch2-b5",
+          "dt-ch2-b6"
+        ],
+        "id": "83e9c176-4f10-43af-a7a7-2a1ef03b56fc"
+      },
+      {
+        "text": "In the context of Gini Impurity, what does a value of 0 indicate?",
+        "options": [
+          {
+            "id": "q6-opt1",
+            "text": "Maximum impurity, where classes are equally distributed.",
+            "isCorrect": false
+          },
+          {
+            "id": "q6-opt2",
+            "text": "An equal distribution of cases, suggesting neutrality.",
+            "isCorrect": false
+          },
+          {
+            "id": "q6-opt3",
+            "text": "A perfect split, where all cases belong to a single class.",
+            "isCorrect": true
+          },
+          {
+            "id": "q6-opt4",
+            "text": "An insufficient number of cases for further splitting.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "The range of Gini Impurity is from 0 to 1. A value of '0 indicates a perfect split (a pure node), meaning either only one class is present or all cases belong to a single branch.' This signifies complete homogeneity within that node.",
+        "sourceBlockIds": [
+          "dt-ch2-b7"
+        ],
+        "id": "ff82ab04-b8ff-450a-969a-a6eadd725572"
+      },
+      {
+        "text": "What is the fundamental purpose of 'trimming' or 'pruning' a decision tree?",
+        "options": [
+          {
+            "id": "q7-opt1",
+            "text": "To increase the overall complexity of the tree to capture more patterns.",
+            "isCorrect": false
+          },
+          {
+            "id": "q7-opt2",
+            "text": "To ensure the tree grows to its maximum possible depth regardless of performance.",
+            "isCorrect": false
+          },
+          {
+            "id": "q7-opt3",
+            "text": "To achieve an optimal structure by removing unnecessary branches and preventing overfitting.",
+            "isCorrect": true
+          },
+          {
+            "id": "q7-opt4",
+            "text": "To randomly remove branches to introduce variability into the model.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trimming (or pruning) is a crucial step in decision tree development. It is necessary 'to achieve an optimal and \"beautiful\" structure' and, more importantly, it 'enhances the tree’s performance and helps prevent overfitting.' Overfitting occurs when the tree becomes too specific to the training data and generalizes poorly.",
+        "sourceBlockIds": [
+          "dt-ch2-b3",
+          "dt-ch2-b13"
+        ],
+        "id": "1b41b292-c078-428c-b776-0ed3ffef8f39"
+      },
+      {
+        "text": "Which of the following is considered a significant advantage of using decision trees in machine learning?",
+        "options": [
+          {
+            "id": "q8-opt1",
+            "text": "They are highly stable, making them robust to minor changes in data.",
+            "isCorrect": false
+          },
+          {
+            "id": "q8-opt2",
+            "text": "They invariably require extensive data preparation and feature engineering.",
+            "isCorrect": false
+          },
+          {
+            "id": "q8-opt3",
+            "text": "They are easy to understand, visualize, and interpret.",
+            "isCorrect": true
+          },
+          {
+            "id": "q8-opt4",
+            "text": "They are exclusively used for regression tasks, offering unparalleled precision.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "A primary advantage of decision trees is their interpretability. They are listed as 'Easy to understand, visualize, and interpret.' While other options present plausible characteristics, they are either incorrect (e.g., instability is a disadvantage) or not universally true (e.g., they handle both classification and regression, and require minimal data prep).",
+        "sourceBlockIds": [
+          "dt-ch3-b1"
+        ],
+        "id": "9ab6ca7f-1bf8-49b7-b58f-fc4690ec59b5"
+      }
+    ]
+  }
+]

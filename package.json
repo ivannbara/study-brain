@@ -1,6 +1,9 @@
 {
   "name": "study-brain",
   "version": "0.1.0",
+  "description": "AI-powered quiz generation and course management application using Google Vertex AI",
+  "author": "ivann",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev",
